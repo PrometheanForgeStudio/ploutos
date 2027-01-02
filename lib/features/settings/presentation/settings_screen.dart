@@ -24,6 +24,14 @@ class SettingsScreen extends StatelessWidget {
               ),
               const Divider(),
               ListTile(
+                leading: const Icon(Icons.rule, color: PloutosColors.gold),
+                title: const Text('Rules'),
+                subtitle: const Text('Categorise transactions automatically'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push('/settings/rules'),
+              ),
+              const Divider(),
+              ListTile(
                 leading: const Icon(Icons.key_outlined, color: PloutosColors.gold),
                 title: const Text('Keys'),
                 subtitle: const Text('Enable Banking, Plaid and AI provider credentials'),

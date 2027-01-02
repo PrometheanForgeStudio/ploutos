@@ -8,6 +8,7 @@ import '../../../core/providers.dart';
 import '../../../core/theme/ploutos_theme.dart';
 import '../../../core/widgets/category_icon.dart';
 import '../../../core/widgets/common.dart';
+import '../../rules/presentation/rules_screen.dart';
 import '../domain/transaction_models.dart';
 import 'add_transaction_sheet.dart';
 import 'category_picker.dart';
@@ -108,8 +109,22 @@ class TransactionTile extends ConsumerWidget {
 
   Future<void> _pickCategory(BuildContext context, WidgetRef ref) async {
     final picked = await showCategoryPicker(context, incoming: !t.amount.isNegative);
-    if (picked == null) return;
+    if (picked == null || !context.mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    // The tile may scroll away or leave a filtered list; the navigator stays.
+    final navContext = Navigator.of(context).context;
     await ref.read(transactionsRepositoryProvider).setCategory(t.tx.id, picked.categoryId);
+    final categoryId = picked.categoryId;
+    if (categoryId == null) return;
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text('Always categorise "${t.tx.payee}" like this?'),
+        action: SnackBarAction(
+          label: 'Create rule',
+          onPressed: () => showRuleEditor(navContext, payee: t.tx.payee, categoryId: categoryId),
+        ),
+      ),
+    );
   }
 
   @override

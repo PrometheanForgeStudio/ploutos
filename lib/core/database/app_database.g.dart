@@ -2426,7 +2426,7 @@ class Transaction extends DataClass implements Insertable<Transaction> {
   /// 'booked' | 'pending'
   final String status;
 
-  /// 'none' | 'user' | 'rule' | 'ai'
+  /// 'none' | 'user' | 'rule' | 'bank' | 'ai'
   final String categorySource;
 
   /// Id of the matching transaction on the other side of a transfer between

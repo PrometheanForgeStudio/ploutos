@@ -9,6 +9,7 @@ import '../features/banking/presentation/connect_bank_screen.dart';
 import '../features/banking/presentation/connections_screen.dart';
 import '../features/budget/presentation/budget_screen.dart';
 import '../features/import/presentation/csv_import_screen.dart';
+import '../features/rules/presentation/rules_screen.dart';
 import '../features/settings/presentation/keys_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/transactions/presentation/transactions_screen.dart';
@@ -53,7 +54,10 @@ GoRouter buildRouter({String initialLocation = '/home'}) {
         path: '/settings',
         parentNavigatorKey: rootKey,
         builder: (_, _) => const SettingsScreen(),
-        routes: [GoRoute(path: 'keys', parentNavigatorKey: rootKey, builder: (_, _) => const KeysScreen())],
+        routes: [
+          GoRoute(path: 'keys', parentNavigatorKey: rootKey, builder: (_, _) => const KeysScreen()),
+          GoRoute(path: 'rules', parentNavigatorKey: rootKey, builder: (_, _) => const RulesScreen()),
+        ],
       ),
     ],
   );
